@@ -29,20 +29,28 @@ s consists of English letters, digits, symbols and spaces.
 
 public class LongestSubstringWithoutRepeatingCharacters {
     public int lengthOfLongestSubstring(String s) {
-        int n = s.length();
+        Integer[] chars = new Integer[128];
+
+        int left = 0;
+        int right = 0;
 
         int res = 0;
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                if (check(s, i, j)) res = Math.max(res, j - i + 1);
+        while (right < s.length()) {
+            char r = s.charAt(right);
+            chars[r]++;
+
+            Integer index = chars[r];
+            if (index != null && index >= left && index < right) {
+                left = index + 1;
             }
+
+            res = Math.max(res, right - left + 1);
+
+            right++;
         }
         return res;
     }
-    public boolean check(String s, int i, int j) {
-        while (i < j) {
-            if (s.charAt(i++) != s.charAt(j--)) return false;
-        }
-        return true;
-    }
 }
+
+// time complexity : 0(n)
+// space complexity : 0(m)
