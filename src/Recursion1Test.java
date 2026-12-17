@@ -6,11 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 class Recusion1Test {
 
-    private Recusion1 recursion;
+    private Recursion1 recursion;
 
     @BeforeEach
     void setUp() {
-        recursion = new Recusion1();
+        recursion = new Recursion1();
     }
 
     @Test
